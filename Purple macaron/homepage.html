@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple Mantra</title>
+    <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="script.js" defer></script>
+
+  <style>
+
+    body {
+font-family: cursive;
+margin: 0;
+padding: 50px ;
+background-image: url(https://i.pinimg.com/736x/7d/a5/91/7da59177f7002a20a18f414cb6361290.jpg);
+background-size: cover;
+background-repeat: no-repeat;
+color: #5a397a;
+text-align: center;
+}
+
+
+h1, h2 {
+color: #462d71;
+}
+
+
+section {
+padding: 20px;
+}
+
+
+nav {
+background-color: #563375;
+padding: 10px;
+}
+
+
+nav a {
+color: #e8d8f2;
+margin: 0 10px;
+text-decoration: none;
+}
+
+
+.member img {
+border-radius: 20%;
+border: 5px solid #563375;
+margin: 10px;
+}
+
+
+.form-section {
+max-width: 400px;
+margin: 50px auto;
+background: #a88fbf;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+
+label {
+display: block;
+margin-top: 10px;
+text-align: left;
+}
+
+
+input {
+width: 100%;
+padding: 8px;
+margin: 5px 0;
+border: 1px solid #563375;
+border-radius: 4px;
+}
+
+
+button {
+background: #705297;
+}
+  </style>
+</head>
+<body>
+   <section id="welcome">
+<h1>Welcome to our little Purplette</h1>
+<p>Royally sweet, pretty, and everything nice – just like our team.</p>
+</section>
+
+<section id="team">
+<h2>Meet the Team</h2>
+<div class="member">
+<img src="https://scontent.filo1-1.fna.fbcdn.net/v/t1.15752-9/542006252_724050067301964_6393147324218073821_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=105&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeHhUuIWg9ysQ5kgh-7e4-dAGHrTshibyv0YetOyGJvK_dWg6XbsnPQ0wfrmVD3meHEYXMCDTAs4yXg3jQoroO5W&_nc_ohc=kRs3zaceXN4Q7kNvwHWyUww&_nc_oc=AdlHOtenFPZk0cuU1Z7qtplyZNCT682I9pEEluvsOlw2nz2TQLwk4g3WeWoCeRdkg2Y&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.filo1-1.fna&oh=03_Q7cD3QH41q4YIKisjuIjMFhUf_TpLHgpSRFnshPg0ou1AWUd3Q&oe=68DFC189" alt="Member 1">
+<p><strong>Mariella A. Chan</strong><br>BSIT 3rd Year<br>Loves learning and designing.</p>
+</div>
+<div class="member">
+<img src="https://scontent.filo1-1.fna.fbcdn.net/v/t1.15752-9/541234842_638171209343172_4759781737199070840_n.jpg?stp=dst-jpg_s480x480_tt6&_nc_cat=100&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeG0MzibS1EzfvixKmoudqIPXUuNcizSRSZdS41yLNJFJhprp_EBPioLJxmBBiT9TIROfCOlR4Zgo6QvqpkCbb9h&_nc_ohc=ZnqLDYZ_YdoQ7kNvwFZ1T9F&_nc_oc=AdmdaQm0aRwBQEPEzIxE0dQTmB7z5-SF2aqBiTodGJXV4Z6qILErq55CQWMy-amHJ2g&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.filo1-1.fna&oh=03_Q7cD3QGd0qJLXmxAinZSC8twR7USAd6LktsKHzLAMcT44A4Hzg&oe=68DFB570" alt="Member 2">
+<p><strong>Bryan Kyle C. Jabongan</strong><br>BSIT 3rd Year<br>Enjoys solving problems with code.</p>
+</div>
+</section>
+
+<section id="about">
+<h2>What We Learned</h2>
+<p>This Prelim, we explored how HTML structures a page, How CSS gives it style, and jQuery adds interactivity. We learned how small details, like scroll and many more make a website more engaging and user-friendly.</p>
+   
+
+</section>
+
+<nav>
+<a href="login.html">Login</a>
+
+</nav>
+<footer>
+    <p>&copy; 2025 Our Team</p>
+  </footer>
+</body>
+<script>
+    $(document).ready(function(){
+
+  
+  $("h1").mouseenter(function(){   
+    $(this).css("color", "#ab47bc");
+  }).mouseleave(function(){        
+    $(this).css("color", "#6a1b9a");
+  });
+
+  $(".member img").click(function(){  
+    $(this).toggleClass("highlight");
+  });
+
+  
+  $("#username, #newUsername").keydown(function(){   
+    $(this).css("background", "#e1bee7");
+  }).keyup(function(){                            
+    $(this).css("background", "white");
+  });
+
+  
+  
+
+$("#loginForm").submit(function(e){
+  e.preventDefault();
+  alert("Login successful! Redirecting to homepage...");
+  window.location.href = "homepage.html";   
+});
+
+  $("input").focus(function(){    
+    $(this).css("border-color", "#ab47bc");
+  }).blur(function(){             
+    $(this).css("border-color", "#6a1b9a");
+  });
+
+  
+  $(window).scroll(function(){     
+    $("nav").fadeOut(200).fadeIn(200);
+  });
+
+  $(window).resize(function(){     
+    console.log("Window resized");
+  });
+
+
+  $("#welcome p").click(function(){   
+    $(this).slideToggle();
+  });
+
+});
+
+</script>
+</html>

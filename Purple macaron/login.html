@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="style.css">
+    <title>Login - Purple Scoop</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="script.js" defer></script>
+  
+<style>
+    body {
+font-family: cursive;
+margin: 0;
+padding: 0;
+background-image: url(https://i.pinimg.com/736x/00/55/e7/0055e72ffe4ba44934c01af113bec270.jpg);
+background-size: cover;
+background-repeat: no-repeat;
+color: #523a5e;
+text-align: center;
+}
+
+
+h1, h2 {
+color: #523a5e;
+}
+
+
+section {
+padding: 20px;
+}
+
+
+nav {
+background-color: #f9d0fb;
+padding: 10px;
+}
+
+
+nav a {
+color: #fff;
+margin: 0 10px;
+text-decoration: none;
+}
+
+
+.member img {
+border-radius: 50%;
+margin: 10px;
+}
+
+
+.form-section {
+max-width: 400px;
+margin: 50px auto;
+background: #AA90B5;
+padding: 50px;
+border-radius: 16px;
+align-items: center;
+}
+
+
+label {
+display: block;
+margin-top: 10px;
+text-align: left;
+}
+
+
+input {
+width: 100%;
+padding: 8px;
+margin: 5px 0;
+border: 1px solid #f9d0fb;
+border-radius: 4px;
+}
+
+
+button {
+margin-top: 17px;
+background: #f9d0fb;
+border-radius: 8px;
+}
+  </style>
+</head>
+<body>
+
+    <section class="form-section">
+<h2>Login</h2>
+<form id="loginForm">
+<label for="username">Username</label>
+<input type="text" id="username" name="username" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" required>
+<button type="submit">Login</button>
+</form>
+ <p class="text-center">Don't have an account? <span><a href="file:///C:/Users/marie/OneDrive/Desktop/Purple%20macaron/singup.html">Sign up</a></span></p>
+<p class="text-center"><span><a href="file:///C:/Users/marie/OneDrive/Desktop/Purple%20macaron/homepage.html">Back</a></span></p>
+</section>
+  
+
+</body>
+
+<script>
+    $(document).ready(function(){
+
+  
+  $("h1").mouseenter(function(){   
+    $(this).css("color", "#ab47bc");
+  }).mouseleave(function(){       
+    $(this).css("color", "#6a1b9a");
+  });
+
+  $(".member img").click(function(){  
+    $(this).toggleClass("highlight");
+  });
+
+ 
+  $("#username, #newUsername").keydown(function(){   
+    $(this).css("background", "#e1bee7");
+    }).keyup(function(){                             
+    $(this).css("background", "white");
+  });
+
+  $("#password, #newPassword").keyup(function(){   
+    $(this).css("background", "#e1bee7");
+    }).keydown(function(){                             
+    $(this).css("background", "white");
+  });
+
+  
+  $("#signupForm").submit(function(e){
+  e.preventDefault();
+  alert("Signup successful! Redirecting to login...");
+  window.location.href = "login.html"; 
+});
+
+$("#loginForm").submit(function(e){
+  e.preventDefault();
+  alert("Login successful! Redirecting to Homepage...");
+  window.location.href = "homepage.html";  
+});
+
+  $("input").focus(function(){   
+    $(this).css("border-color", "#ab47bc");
+  }).blur(function(){              
+    $(this).css("border-color", "#6a1b9a");
+  });
+
+ 
+  $(window).scroll(function(){    
+    $("nav").fadeOut(200).fadeIn(200);
+  });
+
+  $(window).resize(function(){   
+    console.log("Window resized");
+  });
+
+ 
+  $("#welcome p").click(function(){   
+    $(this).slideToggle();
+  });
+
+});
+
+</script>
+</html>
+
